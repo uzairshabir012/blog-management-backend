@@ -7,6 +7,6 @@ connectDB();
 
 
 app.listen(3000, () => {
-    console.log("Server is runnong ")
+    console.log("Server is running ")
 })
 

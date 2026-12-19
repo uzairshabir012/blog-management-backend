@@ -88,23 +88,21 @@ const createBlogValidationRules = [
     validateResult
 ];
 
+
 const updateBlogValidationRules = [
     body("title")
         .optional()
-        .notEmpty()
-        .withMessage("Title is required")
         .isLength({ max: 50 })
         .withMessage("Title must not exceed 50 characters"),
 
     body("content")
         .optional()
-        .notEmpty()
-        .withMessage("Content is required")
         .isLength({ max: 10000 })
         .withMessage("Content Limit: 10,000 characters"),
 
     validateResult
 ];
+
 
 module.exports = {
     registerUserValidationRules,

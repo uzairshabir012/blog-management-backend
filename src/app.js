@@ -9,6 +9,10 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+app.get('/', (req, res) => {
+    res.send("API ia Running")
+})
+
 app.use("/api/auth", authRoutes);
 app.use("/api/blog", blogRoutes);
 
