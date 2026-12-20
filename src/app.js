@@ -10,7 +10,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.get('/', (req, res) => {
-    res.send("API ia Running")
+    res.send("API is Running")
 })
 
 app.use("/api/auth", authRoutes);

@@ -9,7 +9,7 @@ async function createBlog(req, res) {
         let coverImageUrl = null;
 
         if (file) {
-            const result = await uploadFile(file.buffer.toString("base64"));
+            const result = await uploadFile(file);
             coverImageUrl = result.url;
         }
 
@@ -120,7 +120,7 @@ async function updateBlog(req, res) {
         let coverImageUrl = blog.coverImage;
 
         if (file) {
-            const result = await uploadFile(file.buffer.toString("base64"));
+            const result = await uploadFile(file);
             coverImageUrl = result.url;
         }
 

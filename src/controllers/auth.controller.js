@@ -33,7 +33,13 @@ async function registerUser(req, res) {
             process.env.JWT_SECRET
         );
 
-        res.cookie("token", token);
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,      // localhost (http) par false rakhein
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+        });
+
 
         return res.status(201).json({
             message: "User Registered",
@@ -84,10 +90,16 @@ async function loginUser(req, res) {
             process.env.JWT_SECRET
         );
 
-        res.cookie("token", token);
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,      // localhost (http) par false rakhein
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+        });
 
         return res.status(200).json({
             message: "User Login Successfully",
+            token,
             user: {
                 username: user.username,
                 email: user.email,
